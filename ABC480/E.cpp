@@ -25,20 +25,16 @@ int main(){
         ll l=1,r=1e6,dz=0;
         while(l<=r){
             ll mid=(l+r)/2;
-            cout<<ksm(mid,n)<<endl;
             if(ksm(mid,n)==0||ksm(mid,n)>=Num)r=mid-1;
             else l=mid+1,dz=mid;
         }
-        cout<<dz<<endl;
-        cout<<ksm(dz+1,n)<<endl;
         for(ll a=1;a<=dz;a++){
             l=1,r=1e18;ll jr=0;
             while(l<=r){
                 ll mid=(l+r)/2;
                 ll v=Num;
-                for(ll i=0;i<n;i++)Num/=a+i*mid;
-                // cout<<mid<<" "<<Num<<" "<<a<<" "<<n<<endl;
-                if(!Num)r=mid-1;
+                for(ll i=0;i<n;i++)v/=a+i*mid;
+                if(!v)r=mid-1;
                 else l=mid+1,jr=mid;
             }
             ans+=jr;
